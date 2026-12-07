@@ -61,9 +61,9 @@ def foreground_process_name(pane_id: str) -> str:
 def needs_process_name(pane: dict) -> bool:
     return (
         not clean(pane.get("label"))
-        and not pane.get("agent")
-        and not pane.get("display_agent")
-        and not pane.get("terminal_title_stripped")
+        and not clean(pane.get("agent"))
+        and not clean(pane.get("display_agent"))
+        and not clean(pane.get("terminal_title_stripped"))
     )
 
 
